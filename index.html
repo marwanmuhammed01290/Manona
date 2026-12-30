@@ -569,7 +569,7 @@ addEventListener("DOMContentLoaded",()=>{before=performance.now();requestAnimati
 <p id="wish">Tap to open ✧</p>
 <div id="clockface" hidden></div><div id="dateLine" hidden>01 JAN 2027 · 00:00 CAIRO</div>
 <style>
-#magic.birthday{margin-top:35dvh}
+#magic.birthday{margin-top:33dvh}#magic.birthday #wish[dir=auto]{font:clamp(18px,2.8vh,24px)/1.55 Arial;max-width:92%;margin:6px auto;text-wrap:balance}
 .birthday #present{display:none}
 .birthday #wish{font:italic clamp(26px,5vmin,42px) Georgia;color:#fff1d6;text-shadow:0 0 26px #ff697c}
 #subline{font:italic 18px Georgia;color:#ffc1bf;animation:dawn 1s .8s both}
@@ -601,7 +601,7 @@ addEventListener("DOMContentLoaded",()=>{before=performance.now();requestAnimati
 <g id="flame"><circle cx="120" cy="40" r="55" fill="url(#glow)"/><path d="M120 56Q100 49 122 15Q139 51 120 56" fill="#ffaf32"/><ellipse cx="120" cy="46" rx="5" ry="10" fill="#fff9ce"/></g>
 <path id="mist" d="M120 54q16-12 0-21t2-27" fill="none" stroke="#ffefe0" stroke-width="3"/>
 </svg></button>
-<div id="micStatus" dir="rtl" role="status">اتمنّي أمنية والمسِي الشمعة عشان تطفيها</div>
+<div id="micStatus" dir="rtl" role="status">المسي الشمعة عشان تطفيها</div>
 <button class="extra" id="mic">🎙 انفخي في المايك</button>
 </section>
 <div id="subline" hidden>A new year, a new beginning...</div>
@@ -609,6 +609,20 @@ addEventListener("DOMContentLoaded",()=>{before=performance.now();requestAnimati
 <a id="envelope" hidden referrerpolicy="no-referrer">
 <svg viewBox="0 0 160 108" aria-hidden="true"><rect x="2" y="4" width="156" height="100" rx="8" fill="#ffdfbf"/><path d="M4 101L80 44L156 101Z" fill="#ffefd4"/><path d="M3 8L80 70L157 8" fill="#c78c70"/><path d="M4 5L80 64L156 5" fill="#fff2d8"/><circle cx="80" cy="62" r="17" fill="#971137" stroke="#d49a62" stroke-width="2"/><path d="M80 70Q64 55 76 55L80 58Q91 50 89 61Z" fill="#ffd49c"/></svg>
 Open your surprise</a>
+<style>
+#cardView{background:#210f22;color:#ffe2bf;border:1px solid #bc8376;border-radius:20px;max-height:92dvh;width:min(94vw,510px);padding:14px;text-align:center;overflow:auto}
+#cardView::backdrop{background:#060310de}
+#cardView img{max-height:60dvh;max-width:100%;display:block;margin:auto;user-select:auto;-webkit-touch-callout:default;border-radius:10px}
+#cardView a{display:inline-block;text-decoration:none}
+#cardView .extra{font:15px Arial;padding:10px 15px;margin:5px}
+#cardView div{font:15px/1.5 Arial;margin:10px auto}
+#cardView [hidden]{display:none}
+</style>
+<dialog id="cardView" dir="rtl" aria-label="الصورة التذكارية">
+<img id="postcard" alt="Manona 2027">
+<div>لو التحميل ما بدأش، اضغط مطوّل على الصورة واختار حفظ الصورة.</div>
+<a class="extra" id="downloadPic" download="Manona-2027.png">تنزيل الصورة</a><button class="extra" id="sendPic" hidden>مشاركة</button><button class="extra" id="exitPic">إغلاق</button>
+</dialog>
 <button class="extra" id="savePic">Save this memory ↓</button><canvas id="burst"></canvas>
 </div></section>
 <script>
@@ -631,14 +645,14 @@ function stopMic(){
 }
 function resetCake(){
  stopMic();clearTimeout(revealTimer);blown=false;cake.classList.remove('out');ritual.hidden=true
- info.textContent='اتمنّي أمنية والمسي الشمعة عشان تطفيها'
+ info.textContent='المسي الشمعة عشان تطفيها'
 }
 cake.onclick=()=>{
  if(blown||!playing||!fired)return
  stopMic();blown=true;cake.classList.add('out')
  info.textContent='✦'
  revealTimer=setTimeout(()=>{
- ritual.hidden=true;wish.textContent='Happy Birthday, Manonaa';line.hidden=false;hint.textContent='✦'
+ ritual.hidden=true;wish.removeAttribute('dir');wish.textContent='Happy Birthday, Manonaa';line.hidden=false;hint.textContent='✦'
  fireworks();deliver()
  },1100)
 }
@@ -694,7 +708,22 @@ savePic.onclick=()=>{
  p.save();p.translate(x,y);for(let j=22;j>0;j--){p.rotate(2.4);let r=size*Math.sqrt(j/22);p.fillStyle=side>0?'hsl(34 75% '+(48+j*2)+'%)':'hsl(347 72% '+(23+j*1.8)+'%)';p.beginPath();p.ellipse(r*.5,0,r*.48,r*.64,.45,0,7);p.fill();p.strokeStyle='#ffdfbf66';p.stroke()}p.restore()}
  p.restore()}
  p.font='32px Georgia';p.fillStyle='#ffe6be';p.fillText('✦     01   ·   01   ·   2027     ✦',540,1262)
- const link=document.createElement('a');link.download='Manona-2027.png';link.href=a.toDataURL();link.click()
+ const dialog=el('cardView'),img=el('postcard'),download=el('downloadPic'),share=el('sendPic')
+ share.hidden=true
+ download.href=img.src=a.toDataURL('image/png')
+ el('exitPic').onclick=()=>dialog.close()
+ dialog.showModal()
+ a.toBlob(blob=>{
+  if(!blob||!dialog.open)return
+  const url=URL.createObjectURL(blob)
+  download.href=url
+  dialog.onclose=()=>URL.revokeObjectURL(url)
+  const files=[new File([blob],'Manona-2027.png',{type:'image/png'})]
+  if(navigator.canShare?.({files})){
+   share.hidden=false
+   share.onclick=async()=>{try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')share.hidden=true}}
+  }
+ },'image/png')
 }
 try{back.hidden=localStorage.getItem('manona-seen')!=='yes'}catch{}
 el('whole').onclick=()=>{back.hidden=true;el('again').click()}
@@ -738,7 +767,7 @@ function tick(){
  if(left<=0&&!magic.hidden){
   if(!fired){
    fired=true;clock.hidden=date.hidden=true
-   magic.classList.add('birthday');wish.textContent='Make a wish, Manona.'
+   wish.dir='auto';magic.classList.add('birthday');wish.textContent='غمّضي عينك واتمنّي أمنية.. ويارب السنة دي تحققهالك 🤍'
    ritual.hidden=false
   }
   if(blown&&ritual.hidden)deliver()
