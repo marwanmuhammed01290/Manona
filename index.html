@@ -13,6 +13,30 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 </style>
 </head>
 <body>
+<style>
+#returning{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 42%,#762442,#21102c 60%,#09071e);text-align:center;color:#fff0d7;align-content:center}
+#returning h1{font:italic clamp(32px,7vw,64px) Georgia;margin:22px auto 36px}
+#returning small{letter-spacing:5px;color:#ffca98}
+.extra{background:#381533;color:#ffe9cf;border:1px solid #e6ae8699;border-radius:32px;font:16px Georgia;padding:12px 22px;cursor:pointer;margin:6px}
+#direct{background:#ffdfbd;color:#582036}
+#savePic{font-size:14px;padding:10px 18px;margin-top:16px}
+#cake{cursor:pointer;border:none;background:none;padding:0}
+#cake svg{display:block;width:min(245px,59vw,30dvh);margin:auto;overflow:visible}
+#flame{transform-origin:120px 59px;animation:glint .42s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #ff9e00)}
+@keyframes glint{to{transform:scale(.89,1.12) rotate(6deg)}}
+#mist{opacity:0}
+.out #flame{display:none}
+.out #mist{animation:ash 1.1s ease-out}
+@keyframes ash{0%{opacity:0}25%{opacity:.8}100%{opacity:0;transform:translate(7px,-32px)}}
+#micStatus{font:15px/1.55 Arial;color:#ffe1cd}
+#magic.birthday{margin-top:33dvh}
+#magic{padding-bottom:35px}
+#night #savePic[hidden]{display:none}
+#again{background:#260d25}
+#night canvas{z-index:-1}
+#night #burst{z-index:2}
+</style>
+<section hidden id="returning"><small>✧　01 · 01 · 2027　✧</small><h1>For you, Manona</h1><button class="extra" id="direct">Open my gift</button><br><button class="extra" id="whole">Replay our story</button></section>
 <canvas id="c"></canvas>
 <canvas id="light" style="pointer-events:none"></canvas>
 <style>
@@ -435,7 +459,7 @@ for(let i=0;i<158;i+=2)for(let j=0;j<160;j+=2){
  let a=R()*6.283185,r=R()<.28?.94+.06*R():Math.sqrt(R()),x=16*Math.sin(a)**3,y=-13*Math.cos(a)+5*Math.cos(2*a)+2*Math.cos(3*a)+Math.cos(4*a)-2
  cloud.push({i,j,x:x*r*16,y:y*r*16,b:R(),q:R()*6.28,s:R()*1.8+.55})
 }
-function fit(){overlay.width=innerWidth*Math.min(2,devicePixelRatio);overlay.height=innerHeight*Math.min(2,devicePixelRatio)}
+window.memoryPortrait=face;function fit(){overlay.width=innerWidth*Math.min(2,devicePixelRatio);overlay.height=innerHeight*Math.min(2,devicePixelRatio)}
 fit();addEventListener('resize',fit)
 const ease=z=>{z=Math.max(0,Math.min(1,z));return z*z*(3-2*z)}
 const replay=document.getElementById('again'),note=document.getElementById('note')
@@ -510,9 +534,9 @@ function story(z){
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(!paused&&!still)t+=Math.min(1,Math.max(0,(now-before)/1000));before=now;
-  if(document.getElementById("night").hidden){if(t<9.3)render();story(t);}requestAnimationFrame(frame);
+  if(document.getElementById("returning").hidden&&document.getElementById("night").hidden){if(t<9.3)render();story(t);}requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+addEventListener("DOMContentLoaded",()=>{before=performance.now();requestAnimationFrame(frame)},{once:true});
 }
 }
 </script>
@@ -556,12 +580,36 @@ requestAnimationFrame(frame);
 #burst{pointer-events:none}
 @media(max-height:550px){#magic.birthday{margin-top:32vh}#envelope{margin-top:5px}#envelope svg{width:68px}}
 </style>
+<section id="ritual" hidden>
+<button id="cake" aria-label="إطفاء الشمعة">
+<svg viewBox="0 0 240 220">
+<defs>
+<linearGradient id="cream"><stop stop-color="#c87979"/><stop offset=".32" stop-color="#fff6dc"/><stop offset=".65" stop-color="#ffddbf"/><stop offset="1" stop-color="#ac5263"/></linearGradient>
+<linearGradient id="jam"><stop stop-color="#781534"/><stop offset=".4" stop-color="#f35877"/><stop offset="1" stop-color="#871430"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffdb62" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
+<g id="berry"><ellipse rx="10" ry="9" fill="url(#jam)"/><ellipse cx="-3" cy="-4" rx="3" ry="1.6" fill="#ffb5af"/></g>
+</defs>
+<ellipse cx="120" cy="186" rx="115" ry="28" fill="#b8734d"/><ellipse cx="120" cy="182" rx="115" ry="28" fill="#ffebc3"/>
+<path d="M24 113V173a96 26 0 0 0 192 0V113Z" fill="url(#cream)"/>
+<path d="M24 145a96 26 0 0 0 192 0v13a96 26 0 0 1-192 0Z" fill="url(#jam)"/>
+<path d="M24 110V138q8 13 14-3q8-7 13 9t16 0q9-9 18 4t18 2q9-12 16 7t16-4q6-12 17-3t16-5q6-9 13 1t14-10q3-10 10-2t11-8V110Z" fill="url(#jam)"/>
+<ellipse cx="120" cy="111" rx="96" ry="27" fill="#ffeed6"/>
+<use href="#berry" x="44" y="111"/><use href="#berry" x="73" y="97"/><use href="#berry" x="166" y="97"/><use href="#berry" x="196" y="111"/><use href="#berry" x="155" y="124"/><use href="#berry" x="85" y="124"/>
+<rect x="113" y="61" width="14" height="53" rx="4" fill="url(#cream)"/>
+<path d="M113 78l14-9M113 92l14-9M113 106l14-9" stroke="#d63358" stroke-width="5"/>
+<path d="M120 62v-9" stroke="#60252e" stroke-width="2"/>
+<g id="flame"><circle cx="120" cy="40" r="55" fill="url(#glow)"/><path d="M120 56Q100 49 122 15Q139 51 120 56" fill="#ffaf32"/><ellipse cx="120" cy="46" rx="5" ry="10" fill="#fff9ce"/></g>
+<path id="mist" d="M120 54q16-12 0-21t2-27" fill="none" stroke="#ffefe0" stroke-width="3"/>
+</svg></button>
+<div id="micStatus" dir="rtl" role="status">اتمنّي أمنية والمسِي الشمعة عشان تطفيها</div>
+<button class="extra" id="mic">🎙 انفخي في المايك</button>
+</section>
 <div id="subline" hidden>A new year, a new beginning...</div>
 <div id="status" dir="rtl" role="status"></div>
 <a id="envelope" hidden referrerpolicy="no-referrer">
 <svg viewBox="0 0 160 108" aria-hidden="true"><rect x="2" y="4" width="156" height="100" rx="8" fill="#ffdfbf"/><path d="M4 101L80 44L156 101Z" fill="#ffefd4"/><path d="M3 8L80 70L157 8" fill="#c78c70"/><path d="M4 5L80 64L156 5" fill="#fff2d8"/><circle cx="80" cy="62" r="17" fill="#971137" stroke="#d49a62" stroke-width="2"/><path d="M80 70Q64 55 76 55L80 58Q91 50 89 61Z" fill="#ffd49c"/></svg>
 Open your surprise</a>
-<canvas id="burst"></canvas>
+<button class="extra" id="savePic">Save this memory ↓</button><canvas id="burst"></canvas>
 </div></section>
 <script>
 (()=>{
@@ -574,6 +622,83 @@ let raf,begin,interval,offset=0,remote='',requested=false,playing=false
 clock.innerHTML=['DAYS','HOURS','MIN','SEC'].map(x=>'<div><span></span><small>'+x+'</small></div>').join('')
 const mail=el('envelope'),hint=el('status'),line=el('subline'),fx=el('burst'),fire=fx.getContext('2d')
 let fired=false,nextTry=0,busy=false,fxid
+const ritual=el('ritual'),cake=el('cake'),mic=el('mic'),info=el('micStatus'),back=el('returning'),savePic=el('savePic')
+let stream,audio,micFrame,timeout,version=0,blown=false,revealTimer
+function stopMic(){
+ version++;cancelAnimationFrame(micFrame);clearTimeout(timeout)
+ stream?.getTracks().forEach(track=>track.stop());stream=null
+ if(audio)audio.close().catch(()=>{});audio=null;mic.disabled=false
+}
+function resetCake(){
+ stopMic();clearTimeout(revealTimer);blown=false;cake.classList.remove('out');ritual.hidden=true
+ info.textContent='اتمنّي أمنية والمسي الشمعة عشان تطفيها'
+}
+cake.onclick=()=>{
+ if(blown||!playing||!fired)return
+ stopMic();blown=true;cake.classList.add('out')
+ info.textContent='✦'
+ revealTimer=setTimeout(()=>{
+ ritual.hidden=true;wish.textContent='Happy Birthday, Manonaa';line.hidden=false;hint.textContent='✦'
+ fireworks();deliver()
+ },1100)
+}
+mic.onclick=async()=>{
+ if(blown)return
+ stopMic();let v=version;mic.disabled=true
+ info.textContent='اسمحي بالمايك أو المسِي الشمعة'
+ try{
+ audio=new (window.AudioContext||window.webkitAudioContext)()
+ await audio.resume()
+ if(v!==version)return
+ const live=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:false,autoGainControl:false}})
+ if(v!==version){live.getTracks().forEach(k=>k.stop());return}
+ stream=live
+ const analyser=audio.createAnalyser();analyser.fftSize=1024
+ audio.createMediaStreamSource(stream).connect(analyser)
+ const samples=new Float32Array(1024),start=performance.now()
+ let base=0,over=0
+ info.textContent='ثانية واحدة…'
+ function listen(now){
+  if(v!==version)return
+  analyser.getFloatTimeDomainData(samples)
+  let power=0;for(let s of samples)power+=s*s
+  power=Math.sqrt(power/1024)
+  if(now-start<700)base=.8*base+.2*power
+  else{
+   info.textContent='انفخي دلوقتي 🎂'
+   if(power>Math.max(.035,Math.min(.18,base*2.6))){if(!over)over=now;if(now-over>210){cake.click();return}}else over=0
+  }
+  micFrame=requestAnimationFrame(listen)
+ }
+ micFrame=requestAnimationFrame(listen)
+ timeout=setTimeout(()=>{stopMic();info.textContent='جرّبي تاني أو المسي الشمعة'},15000)
+ }catch{if(v===version){stopMic();info.textContent='المايك مش متاح، المسي الشمعة عشان تطفيها'}}
+}
+function release(){if(mic.disabled){stopMic();info.textContent='جرّبي تاني أو المسي الشمعة'}}
+addEventListener('pagehide',release)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
+savePic.onclick=()=>{
+ const a=document.createElement('canvas');a.width=1080;a.height=1350
+ const p=a.getContext('2d'),grad=p.createRadialGradient(540,520,40,540,640,920)
+ grad.addColorStop(0,'#46172d');grad.addColorStop(1,'#070718');p.fillStyle=grad;p.fillRect(0,0,1080,1350)
+ p.strokeStyle='#dcb287';p.lineWidth=2;p.strokeRect(39,39,1002,1272)
+ p.fillStyle='#ffda9e'
+ for(let i=0;i<380;i++){p.globalAlpha=.3+.65*Math.random();p.beginPath();p.arc(52+976*Math.random(),52+1246*Math.random(),Math.random()*2,0,7);p.fill()}
+ p.globalAlpha=1;p.textAlign='center';p.font='italic 95px Georgia';p.fillText('Manona',540,180)
+ p.imageSmoothingQuality='high';p.drawImage(window.memoryPortrait,192,212,696,987)
+ for(let side of [-1,1]){
+ p.save();p.translate(540,0);p.scale(side,1)
+ p.beginPath();p.moveTo(133,1230);p.quadraticCurveTo(490,1120,383,669);p.stroke()
+ for(let i=0;i<10;i++){p.save();p.translate(258+148*Math.sin(i*.23),1160-45*i);p.rotate(i%2?-.7:-2.15);p.fillStyle='#709782';p.beginPath();p.ellipse(35,0,46,12,0,0,7);p.fill();p.restore()}
+ for(let [x,y,size] of [[344,1055,94],[397,853,58],[223,1144,48]]){
+ p.save();p.translate(x,y);for(let j=22;j>0;j--){p.rotate(2.4);let r=size*Math.sqrt(j/22);p.fillStyle=side>0?'hsl(34 75% '+(48+j*2)+'%)':'hsl(347 72% '+(23+j*1.8)+'%)';p.beginPath();p.ellipse(r*.5,0,r*.48,r*.64,.45,0,7);p.fill();p.strokeStyle='#ffdfbf66';p.stroke()}p.restore()}
+ p.restore()}
+ p.font='32px Georgia';p.fillStyle='#ffe6be';p.fillText('✦     01   ·   01   ·   2027     ✦',540,1262)
+ const link=document.createElement('a');link.download='Manona-2027.png';link.href=a.toDataURL();link.click()
+}
+try{back.hidden=localStorage.getItem('manona-seen')!=='yes'}catch{}
+el('whole').onclick=()=>{back.hidden=true;el('again').click()}
+el('direct').onclick=()=>{back.hidden=true;window.startNight(true);el('again').hidden=false}
 function fireworks(){
  cancelAnimationFrame(fxid)
  const start=performance.now(),w=fx.width=innerWidth,h=fx.height=innerHeight
@@ -601,7 +726,7 @@ async function deliver(){
  try{
  const key=await Promise.race([window.unlock("-----BEGIN AGE ENCRYPTED FILE-----\nYWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHRsb2NrIDM1MzE3MDEyIDUyZGI5YmE3\nMGUwY2MwZjZlYWY3ODAzZGQwNzQ0N2ExZjU0Nzc3MzVmZDNmNjYxNzkyYmE5NDYw\nMGM4NGU5NzEKdG8vNkF5bjZzTjFvbkdTWUt6dDVUaFZrbG1rYzliWFpSN1k3ZzFv\nMVBaMlJ4aUF5Nm9FY3RQUGpaN0NJb3FMWApDNkJqV1QzN0V5ZXpUM0lyRUVxSHlq\nT05HYmVKSXBDTGh0bXF5RUNaUjVEMjR3d1NrbCtqcUFEbE5JQ25Pb3NLCjkxRkFH\nQmV1YW9jakRGTkdVa0Y3RnZOTEUxeFdXeGVMSHVIMDFnaEVOSWMKLS0tIE9vbTI2\nR011c2FkZnB4THVzVVlZaWI4ckpCeHhSZHQyNjdnSmw0NGcxSmcKDSOM5FAo3Ub2\neBWIGDr6CsfxUXoWGG4TudKbjnNlLBsTSzY8AJ/pk7uwXC7hVMLWX6fDE6lx\n-----END AGE ENCRYPTED FILE-----\n"),new Promise((_,reject)=>setTimeout(reject,12000))])
  if(!/^[A-Za-z0-9_-]{22}$/.test(key))throw Error()
- mail.href='https://marwanmuhammed01290.github.io/birthday-bloom/g.html#'+key
+ if(!playing||!blown)return;mail.href='https://marwanmuhammed01290.github.io/birthday-bloom/g.html#'+key
  mail.hidden=false;hint.textContent=''
  }catch{
  hint.textContent='الظرف لسه بيتفتح… اتأكدي من الإنترنت، هنحاول تاني تلقائيًا.'
@@ -613,10 +738,10 @@ function tick(){
  if(left<=0&&!magic.hidden){
   if(!fired){
    fired=true;clock.hidden=date.hidden=true
-   magic.classList.add('birthday');wish.textContent='Happy Birthday, Manonaa'
-   line.hidden=false;hint.textContent='✦';fireworks()
+   magic.classList.add('birthday');wish.textContent='Make a wish, Manona.'
+   ritual.hidden=false
   }
-  deliver()
+  if(blown&&ritual.hidden)deliver()
  }else if(!clock.hidden){
   const parts=[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60,left%60]
   clock.querySelectorAll('span').forEach((s,i)=>s.textContent=String(parts[i]).padStart(2,'0'))
@@ -645,10 +770,12 @@ function draw(now){
  if(t>4.5&&magic.hidden){magic.hidden=false;magic.animate([{opacity:0},{opacity:1}],900);tick()}
  raf=requestAnimationFrame(draw)
 }
-window.endNight=()=>{cancelAnimationFrame(fxid);fx.width=1;playing=false;night.hidden=true;clearInterval(interval);cancelAnimationFrame(raf)}
-window.startNight=()=>{
+window.endNight=()=>{back.hidden=true;resetCake();cancelAnimationFrame(fxid);fx.width=1;playing=false;night.hidden=true;clearInterval(interval);cancelAnimationFrame(raf)}
+window.startNight=(fast=false)=>{
+ resetCake()
+ try{localStorage.setItem('manona-seen','yes')}catch{}
  fired=false;magic.classList.remove('birthday');line.hidden=mail.hidden=true;mail.removeAttribute('href');hint.textContent=''
- playing=true;night.hidden=false;magic.hidden=clock.hidden=date.hidden=true;requested=false;box.classList.remove('open');wish.textContent='Tap to open ✧';begin=performance.now();sync();interval=setInterval(tick,500);draw(begin)
+ playing=true;night.hidden=false;magic.hidden=clock.hidden=date.hidden=true;requested=false;box.classList.remove('open');wish.textContent='Tap to open ✧';begin=performance.now()-(fast?5000:0);sync();interval=setInterval(tick,500);draw(performance.now())
 }
 })()
 </script>
